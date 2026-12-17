@@ -1,0 +1,13 @@
+{
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "客户端使用提示",
+      "outbounds": []
+    }
+  ],
+  "route": {
+    "rules": [],
+    "final": "客户端使用提示"
+  }
+}
