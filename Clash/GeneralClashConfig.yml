@@ -1,6 +1,6 @@
 # TomyJan Clash Base Configuration With AdGuardHome
-# TODO: 依据此更新文件: 
-#   https://github.com/MetaCubeX/mihomo/blob/Meta/docs/config.yaml
+# FlClash 0.9.6 使用 Concord；共享模板保持 Mihomo 兼容，使用标准策略组。
+# 配置参考：https://github.com/MetaCubeX/mihomo/blob/Meta/docs/config.yaml
 
 # 混合端口 HTTP 和 SOCKS5 用一个端口
 mixed-port: 7890
@@ -60,20 +60,14 @@ experimental:
 #   'alpha.clash.dev': '::1'
 
 
-# Clash for Windows
-cfw-latency-timeout: 3000
-cfw-latency-url: http://cp.cloudflare.com/generate_204
-cfw-conn-break-strategy: true
-
 # Clash for Android
 # clash-for-android: 
 #   ui-subtitle-pattern: "[\u4e00-\u9fa5]{2,4}"
 
-# Stash
-url-rewrite:
-    - ^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
-    - ^https?:\/\/(ditu|maps).google\.cn https://maps.google.com 302
-
+# Stash 专用示例：共享模板默认禁用，Concord 不支持此项。
+# url-rewrite:
+#     - ^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
+#     - ^https?:\/\/(ditu|maps).google\.cn https://maps.google.com 302
 # 类似于 /etc/hosts, 仅支持配置单个 IP
 hosts:
 # '*.mihomo.dev': 127.0.0.1
@@ -85,21 +79,8 @@ hosts:
   'localhost.ptlogin2.qq.com': 127.0.0.1
   'localhost.sec.qq.com': 127.0.0.1
 
-# 1. clash DNS 请求逻辑：
-#   (1) 当访问一个域名时， nameserver 与 fallback 列表内的所有服务器并发请求，得到域名对应的 IP 地址。
-#   (2) clash 将选取 nameserver 列表内，解析最快的结果。
-#   (3) 若解析结果中，IP 地址属于 国外，那么 clash 将选择 fallback 列表内，解析最快的结果。
-#
-# 2. clash DNS 配置注意事项：
-#   (1) 如果您为了确保 DNS 解析结果无污染，请仅保留列表内以 tls:// 或 https:// 开头的 DNS 服务器，但是通常对于国内域名没有必要。
-#   (2) 如果您不在乎可能解析到污染的结果，更加追求速度。请将 nameserver 列表的服务器插入至 fallback 列表内，并移除重复项。
-#
-# 3. 关于 DNS over HTTPS (DoH) 和 DNS over TLS (DoT) 的选择：
-#   对于两项技术双方各执一词，而且会无休止的争论，各有利弊。各位请根据具体需求自行选择，但是配置文件内默认启用 DoT，因为目前国内没有封锁或管制。
-#   DoH: 以 https:// 开头的 DNS 服务器。拥有更好的伪装性，且几乎不可能被运营商或网络管理封锁，但查询效率和安全性可能略低。
-#   DoT: 以 tls:// 开头的 DNS 服务器。拥有更高的安全性和查询效率，但端口有可能被管制或封锁。
-#   若要了解更多关于 DoH/DoT 相关技术，请自行查阅规范文档。
-
+# 使用 nameserver-policy 指定域名的解析服务器；fallback-filter 控制何时使用 fallback 结果。
+# DNS 行为以当前核心为准，不再沿用旧版“最快响应优先”的说明。
 dns:
   enable: true
   ipv6: true
